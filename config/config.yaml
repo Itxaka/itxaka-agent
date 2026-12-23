@@ -219,9 +219,11 @@ repositories:
     # spelling; case matters on GitHub API paths.
     name: AuroraBoot
     default_branch: main
-    # Paused 2026-11-17 at Itxaka's request: AuroraBoot is moving into the
-    # kairos monorepo. Nothing is done here (no review, QA, own-PR fixups,
-    # intake, hunting) until he says otherwise. See RULES.md rule 5b.
+    # Paused for good: AuroraBoot lives in the kairos monorepo now
+    # (auroraboot/ in kairos-io/kairos). Paused 2026-11-17, made permanent
+    # 2026-12-18 at Itxaka's request: ignore this old repo forever and send
+    # everything about AuroraBoot to kairos-io/kairos. Work on auroraboot/
+    # inside kairos is normal kairos work. See RULES.md rule 5b.
     paused: true
     watch:
       issues: false
@@ -240,6 +242,16 @@ repositories:
       # Issues are disabled on this repo; operator bugs are filed on
       # kairos-io/kairos and fixed here (e.g. kairos#3995). The agent has
       # read access only, so its PRs come from the itxaka-agent fork.
+      issues: false
+      pull_requests: true
+  - owner: kairos-io
+    name: cluster-api-provider-kairos
+    default_branch: main
+    watch:
+      # Added 2026-12-09 at Itxaka's request. Issues are disabled on this
+      # repo; its bugs are filed on kairos-io/kairos (e.g. kairos#5815,
+      # #6291, #6292) and fixed here. The agent has read access only, so
+      # its PRs come from the itxaka-agent fork.
       issues: false
       pull_requests: true
 

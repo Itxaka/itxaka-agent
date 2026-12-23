@@ -18,6 +18,9 @@ agent:
   commit_name: itxaka-agent
   commit_email: itxaka-agent@users.noreply.github.com
   commit_coauthor: "Itxaka <itxakaserrano@gmail.com>"
+  # GPG key that signs every agent commit (uploaded to the itxaka-agent
+  # GitHub account). Commits made as the human use the human's own git config.
+  commit_signingkey: 1A341ADAAA0C3324
 
   # Local scratch directory (relative to the project root) where the agent
   # clones repositories. Gitignored.

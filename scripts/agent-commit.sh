@@ -16,8 +16,9 @@ get() { sed -n "s/^  $1: *\"\{0,1\}\([^\"]*\)\"\{0,1\} *$/\1/p" "$cfg" | head -1
 name="$(get commit_name)"
 email="$(get commit_email)"
 coauthor="$(get commit_coauthor)"
-[ -n "$name" ] && [ -n "$email" ] && [ -n "$coauthor" ] || {
-    echo "agent-commit: agent.commit_name/commit_email/commit_coauthor missing in $cfg" >&2
+signingkey="$(get commit_signingkey)"
+[ -n "$name" ] && [ -n "$email" ] && [ -n "$coauthor" ] && [ -n "$signingkey" ] || {
+    echo "agent-commit: agent.commit_name/commit_email/commit_coauthor/commit_signingkey missing in $cfg" >&2
     exit 1
 }
 
@@ -25,6 +26,7 @@ coauthor="$(get commit_coauthor)"
 dir="$2"; shift 2
 
 git -C "$dir" -c user.name="$name" -c user.email="$email" \
+    -c user.signingkey="$signingkey" -c commit.gpgsign=true \
     -c trailer.ifexists=addIfDifferent \
     commit \
     --trailer "Co-authored-by: $coauthor" \

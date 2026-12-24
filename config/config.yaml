@@ -255,6 +255,17 @@ repositories:
       issues: false
       pull_requests: true
 
+# Docs agent (RULES.md rule 24). kairos-io/kairos-docs belongs to the docs
+# agent seats alone; the manager seats skip it in every mode. Added
+# 2026-12-24 at Itxaka's request.
+docs:
+  repo: kairos-io/kairos-docs
+  default_branch: main
+  agent: kairos-docs-agent
+  # How many docs agents the run skill starts each slot (1 to 3). D1 and D3
+  # author and revisit, D2 QAs first.
+  seats: 2
+
 # GitHub authentication.
 #
 # The agent reuses whatever the `gh` CLI is already authenticated with on

@@ -25,7 +25,19 @@ A slot is 15 minutes by default (`schedule.slot_minutes` in `config/config.yaml`
 
    If neither seat is in `review` mode, add the line `Also: 8e` to the prompt of seat A, so re-review requests and PRs waiting on their authors still get checked. Each mode's order is in "Slot mode" in the manager file.
 
-4. Wait for both managers. Report both summary lines back to the user without paraphrasing them; the summaries are the record of what happened this slot. Then update the seats file from each manager's `slot-result:` line.
+   Then start the docs seats in the same `Agent` block. Read `docs.seats` from `config/config.yaml` (default 1, at most 3) and spawn that many `kairos-docs-agent` agents, seats `D1`, `D2`, `D3`, each with this prompt (`Focus: author` for D1 and D3, `Focus: qa` for D2; with one seat it is D1, author):
+
+   ```
+   Run one slot of the docs agent. Follow your agent-file instructions exactly.
+   Working directory: <absolute path>.
+   Mode: docs
+   Seat: <D1, D2 or D3>
+   Focus: <author or qa>
+   ```
+
+   Docs seats do not rotate and have no entry in `seats.json`. They are the only agents that touch `kairos-io/kairos-docs`: the two manager seats skip that repo entirely (RULES.md rule 24). Pass the same standing notes you give the managers.
+
+4. Wait for every seat (both managers and every docs agent). Report every summary line back to the user without paraphrasing them; the summaries are the record of what happened this slot. Then update the seats file from each manager's `slot-result:` line (docs agents are not in the seats file).
 
 ## Seats and rotation
 
